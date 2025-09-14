@@ -12,6 +12,70 @@ GIANA is written in Python3, with the following dependencies:
 
 After installing these dependencies, please download the latest version of GIANA source code (currently v4), query.py and the associated TRBV allele data (Imgt_Human_TRBV.fasta). 
 
+## Installation with uv
+
+This project uses [uv](https://docs.astral.sh/uv/) for fast Python package management. If you don't have uv installed, you can install it with:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+### Setting up the environment
+
+1. **Clone the repository and navigate to the project directory:**
+   ```bash
+   git clone <repository-url>
+   cd GIANA
+   ```
+
+2. **Create and activate a virtual environment with uv:**
+   ```bash
+   uv venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   uv sync
+   ```
+
+   This will install all dependencies specified in `pyproject.toml` and create a lock file (`uv.lock`) for reproducible builds.
+
+### Alternative: Run without activating the environment
+
+You can also run GIANA directly with uv without manually activating the environment:
+
+```bash
+uv run python GIANA.py -h
+```
+
+### Managing dependencies
+
+- **Add a new dependency:**
+  ```bash
+  uv add package-name
+  ```
+
+- **Add a development dependency:**
+  ```bash
+  uv add --dev package-name
+  ```
+
+- **Remove a dependency:**
+  ```bash
+  uv remove package-name
+  ```
+
+- **Update all dependencies:**
+  ```bash
+  uv lock --upgrade
+  ```
+
+- **Sync environment with lock file:**
+  ```bash
+  uv sync
+  ```
+
 ## Usage
 
 Type `python GIANA.py -h` to display all the commandline options:
