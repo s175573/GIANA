@@ -12,9 +12,78 @@ GIANA is written in Python3, with the following dependencies:
 
 After installing these dependencies, please download the latest version of GIANA source code (currently v4), query.py and the associated TRBV allele data (Imgt_Human_TRBV.fasta). 
 
+## Installation with uv
+
+This project uses [uv](https://docs.astral.sh/uv/) for fast Python package management. If you don't have uv installed, you can install it with:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+### Setting up the environment
+
+1. **Clone the repository and navigate to the project directory:**
+   ```bash
+   git clone <repository-url>
+   cd GIANA
+   ```
+
+2. **Create and activate a virtual environment with uv:**
+   ```bash
+   uv venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   uv sync
+   ```
+
+   This will install all dependencies specified in `pyproject.toml` and create a lock file (`uv.lock`) for reproducible builds.
+
+### Alternative: Run without activating the environment
+
+You can also run GIANA directly with uv without manually activating the environment:
+
+```bash
+uv run python GIANA4.1.py -h
+```
+
+### Managing dependencies
+
+- **Add a new dependency:**
+  ```bash
+  uv add package-name
+  ```
+
+- **Add a development dependency:**
+  ```bash
+  uv add --dev package-name
+  ```
+
+- **Remove a dependency:**
+  ```bash
+  uv remove package-name
+  ```
+
+- **Update all dependencies:**
+  ```bash
+  uv lock --upgrade
+  ```
+
+- **Sync environment with lock file:**
+  ```bash
+  uv sync
+  ```
+
 ## Usage
 
-Type `python GIANA.py -h` to display all the commandline options:
+**Note:** This project contains multiple versions of GIANA:
+- `GIANA4.1.py` - Latest version (recommended)
+- `GIANA4.py` - Previous version
+- `GIANAsv.py` - Alternative version
+
+Type `python GIANA4.1.py -h` to display all the commandline options:
 
 |Commands|Description|
 |--|--|
@@ -52,31 +121,31 @@ Input of GIANA is flexible. The first column is kept for CDR3 amino acid sequenc
 
 The following code performs standard TCR clustering on an input data, using the TRBV allele information:
 
-`python GIANA.py -f tutorial.txt`
+`python GIANA4.1.py -f tutorial.txt`
 
 GIANA can also be applied to a folder containing a list of input files:
 
-`python GIANA.py -d input_dir/`
+`python GIANA4.1.py -d input_dir/`
 
 ### 3. Clustering without TRBV variable gene
 
 Even with TRBV gene as the second column, GIANA can perform clustering without the TRBV allele information:
 
-`python GIANA.py -f tutorial.txt -v`
+`python GIANA4.1.py -f tutorial.txt -v`
 
 This option is useful when TRBV gene information is not available (in that case, the input data can contain only one column of CDR3s). The user can choose a more stringent cut-off of Smith-Waterman alignment score (higher score is more stringent):
 
-`python GIANA.py -f tutorial.txt -v -S 4`
+`python GIANA4.1.py -f tutorial.txt -v -S 4`
 
 ### 4. Clustering in non-exact mode
 
 By default, GIANA will run Smith-Waterman clustering for all the pre-clusters identified in the isometric nearest neighbor search, which is referred to as the 'exact' mode. The user can choose to disable the exact mode to gain over 10X computational efficiency, at the cost of less specific TCR clustering:
 
-`python GIANA.py -f tutorial.txt -e`
+`python GIANA4.1.py -f tutorial.txt -e`
 
 This mode is not necessary when processing less than 1 million sequences. In non-exact mode, the users are recommended to apply a more stringent isometric distance cut-off to increase specificity:
 
-`python GIANA.py -f tutorial.txt -e -t 5`
+`python GIANA4.1.py -f tutorial.txt -e -t 5`
 
 Here smaller `-t` value is more stringenet.
 
@@ -84,7 +153,7 @@ Here smaller `-t` value is more stringenet.
 
 Assume the reference TCR data is ref.txt. After running clustering (for example, mode 2), GIANA produces a cluster file ref--RotationEncodingBL62.txt. Put this file in the same directory as ref.txt. GIANA will automatically search for this file when running in query mode, for example:
 
-`python GIANA.py -q TestReal-ADIRP0000023_TCRB.tsv -r hc10s10.txt -S 3.3 -o tmp/`
+`python GIANA4.1.py -q TestReal-ADIRP0000023_TCRB.tsv -r hc10s10.txt -S 3.3 -o tmp/`
 
 The input query file is designated by `-q` option, which also accepts a file directory, if ending with '/'. Reference file is followed by the `-r` option. 
 
